@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a0a0a">
+<title>金融日报 · 2026-12-11（星期五） · 每日金融日报</title>
+<style>
+:root{
+  --bg:#fafafa; --card:#ffffff; --ink:#18181b; --ink2:#52525b; --muted:#a1a1aa;
+  --line:#e4e4e7; --soft:#f4f4f5; --accent:#2563eb;
+  --nav-bg:rgba(250,250,250,.86);
+  --shadow:0 1px 2px rgba(24,24,27,.05);
+  --shadow-lg:0 18px 44px -18px rgba(24,24,27,.22);
+  --pill-fg:#ffffff; --pill-bg:#18181b;
+  --streak-fg:#b45309; --streak-bg:#fef3c7;
+  --yolk:#FFC400;
+  --hero-bg:#0a0a0a; --hero-ink:#fafafa; --hero-muted:#8e8e96; --hero-line:#232329;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#09090b; --card:#121215; --ink:#f4f4f5; --ink2:#c9c9cf; --muted:#71717a;
+    --line:#26262b; --soft:#1b1b1f; --accent:#5b9dff;
+    --nav-bg:rgba(9,9,11,.84);
+    --shadow:0 1px 2px rgba(0,0,0,.5);
+    --shadow-lg:0 20px 48px -16px rgba(0,0,0,.7);
+    --pill-fg:#18181b; --pill-bg:#f4f4f5;
+    --streak-fg:#fbbf24; --streak-bg:rgba(251,191,36,.12);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",
+  "Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--yolk) 30%,transparent)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--yolk),#ffdf5e)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* ============ 暗黑刊头 ============ */
+.hero{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(640px 320px at 50% -8%, rgba(255,196,0,.13), transparent 70%),
+    radial-gradient(900px 500px at 85% 110%, rgba(255,196,0,.05), transparent 60%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,196,0,.5),transparent)}
+.hero-inner{max-width:768px;margin:0 auto;padding:70px 20px 60px;text-align:center;
+  position:relative}
+.hero .kicker{display:flex;align-items:center;justify-content:center;gap:12px;
+  flex-wrap:wrap;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--hero-muted);font-weight:600}
+.hero .kicker .issue{color:var(--yolk);letter-spacing:.1em}
+.hero .streak{display:inline-flex;align-items:center;gap:5px;letter-spacing:.02em;
+  text-transform:none;font-size:12.5px;font-weight:700;
+  color:var(--yolk);background:rgba(255,196,0,.1);
+  border:1px solid rgba(255,196,0,.28);
+  border-radius:999px;padding:4px 13px}
+.hero h1{font-size:clamp(46px,10vw,76px);font-weight:800;letter-spacing:-.02em;
+  margin:22px 0 12px;line-height:1.2}
+.hero h1 .hl{color:var(--yolk)}
+.hero .dateline{color:var(--hero-muted);font-size:14.5px;max-width:560px;
+  margin:0 auto}
+.hero .dateline b{color:var(--hero-ink);font-weight:700}
+.hero .stats{display:flex;justify-content:center;gap:12px;margin:32px 0 4px;
+  flex-wrap:wrap}
+.hero .stat{min-width:108px;background:rgba(255,255,255,.035);
+  border:1px solid var(--hero-line);border-radius:14px;padding:13px 20px;
+  transition:border-color .25s,background .25s}
+.hero .stat:hover{border-color:rgba(255,196,0,.45);background:rgba(255,196,0,.05)}
+.hero .stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;line-height:1.3;color:#fff}
+.hero .stat b .y{color:var(--yolk)}
+.hero .stat span{font-size:12px;color:var(--hero-muted)}
+.hero-inner>*{animation:fadeDown .65s cubic-bezier(.2,.7,.3,1) both}
+.hero-inner>*:nth-child(2){animation-delay:.07s}
+.hero-inner>*:nth-child(3){animation-delay:.14s}
+.hero-inner>*:nth-child(4){animation-delay:.21s}
+.hero-inner>*:nth-child(5){animation-delay:.28s}
+@keyframes fadeDown{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ============ 吸顶导航（浅色） ============ */
+.nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.nav-inner{max-width:768px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;
+  padding:12px 20px;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none;
+  padding:7px 15px;border-radius:999px;background:var(--soft);
+  transition:background .2s,color .2s;white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+.nav a.active{background:var(--pill-bg);color:var(--pill-fg)}
+.nav a .dot{width:7px;height:7px;border-radius:50%;background:var(--sc,#999)}
+.wrap{max-width:768px;margin:0 auto;padding:8px 20px 90px}
+/* ============ 章节 ============ */
+.sec{margin:46px 0 8px}
+.sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:8px}
+.sec-head .num{font-size:46px;font-weight:800;line-height:1;color:var(--line);
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;user-select:none}
+.sec-head h2{font-size:21px;font-weight:750;letter-spacing:-.01em;line-height:1.4}
+.sec-head .tt .desc{display:block;font-size:12px;color:var(--muted);font-weight:400;
+  margin-top:3px;letter-spacing:.02em}
+/* ---- 卡片层次：编号 / 头条 / 洞察行 ---- */
+.card{position:relative}
+.card-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.card-top .idx{font-size:11.5px;font-weight:700;color:var(--muted);
+  font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.lead-k{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--sc)}
+.lead-k::before{content:"";display:inline-block;width:16px;height:2px;
+  background:var(--sc);border-radius:2px;margin-right:7px;vertical-align:3px}
+.card.lead{border-color:color-mix(in srgb,var(--sc) 38%,var(--line))}
+.card.lead::before{content:"";position:absolute;top:-1px;left:20px;width:76px;
+  height:3px;border-radius:3px;background:linear-gradient(90deg,var(--sc),transparent)}
+.card.lead h3{font-size:17.5px}
+.why{margin-top:11px;font-size:13.5px;color:var(--ink2);line-height:1.7;
+  background:color-mix(in srgb,var(--sc) 6%,transparent);
+  border-radius:10px;padding:10px 14px}
+.why-k{display:inline-block;font-size:11px;font-weight:800;color:var(--sc);
+  letter-spacing:.08em;border:1px solid color-mix(in srgb,var(--sc) 45%,transparent);
+  border-radius:6px;padding:1px 9px;margin-right:9px;vertical-align:1px;
+  background:color-mix(in srgb,var(--sc) 8%,transparent)}
+.sec-head .rule{flex:1;height:1px;background:var(--line);margin-bottom:13px}
+.sec-head .cnt{font-size:12px;color:var(--muted);margin-bottom:11px;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+/* ============ 卡片（隐形动效） ============ */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin:14px 0;box-shadow:var(--shadow);
+  transition:opacity .45s ease,transform .45s ease,box-shadow .2s ease,
+    border-color .2s ease}
+.js .card{opacity:0;transform:translateY(12px)}
+.js .card.show{opacity:1;transform:none}
+.card:hover{box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--sc,#999) 45%,var(--line))}
+.card h3{font-size:16px;font-weight:700;margin-bottom:8px;line-height:1.65}
+.card h3 .tag{display:inline-block;font-size:11.5px;font-weight:600;
+  color:var(--sc);background:color-mix(in srgb,var(--sc) 10%,transparent);
+  border-radius:6px;padding:2px 9px;margin-left:9px;vertical-align:2px;white-space:nowrap}
+.card p{font-size:14.5px;color:var(--ink2);margin:7px 0}
+.card p a{color:var(--accent);text-decoration:none;border-bottom:1px solid
+  color-mix(in srgb,var(--accent) 35%,transparent)}
+.card p a:hover{border-bottom-color:var(--accent)}
+.card p.note{font-size:13.5px;background:color-mix(in srgb,var(--sc) 7%,transparent);
+  border-left:3px solid var(--sc);padding:10px 14px;border-radius:0 10px 10px 0}
+.src{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.src a{font-size:12.5px;font-weight:600;color:var(--ink2);text-decoration:none;
+  border:1px solid var(--line);padding:4px 13px;border-radius:999px;
+  background:var(--card);transition:all .18s}
+.src a:hover{color:#fff;background:var(--accent);border-color:var(--accent)}
+.stars{font-size:12px;font-weight:700;color:var(--streak-fg);background:var(--streak-bg);
+  border-radius:999px;padding:3px 11px;white-space:nowrap}
+.empty{color:var(--muted);font-size:14px;padding:14px 4px}
+footer{margin-top:70px;border-top:1px solid var(--line);padding-top:26px;
+  text-align:center;color:var(--muted);font-size:12.5px}
+footer .arch{display:inline-block;margin-top:14px;padding:9px 24px;
+  border:1px solid var(--line);border-radius:999px;color:var(--ink2);
+  text-decoration:none;font-size:13px;font-weight:600;background:var(--card);
+  transition:all .2s}
+footer .arch:hover{border-color:var(--accent);color:var(--accent)}
+.top{position:fixed;right:18px;bottom:22px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);cursor:pointer;background:var(--pill-bg);
+  color:var(--pill-fg);font-size:17px;box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;transition:opacity .25s}
+.top.show{opacity:1;pointer-events:auto}
+@media(max-width:640px){.card{padding:17px 18px}.hero-inner{padding:54px 20px 46px}
+  .sec-head .num{font-size:38px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .card{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker"><span>Finance Daily</span>
+      <span class="issue mono">Issue #058</span>
+      <span class="streak">🔥 连续更新 58 天</span></div>
+    <h1>每日<span class="hl">金融</span>日报</h1>
+    <div class="dateline"><b>2026 年 12 月 11 日 · 星期五</b> · 数据口径：本期数据日为 2026-12-10（星期四），美股、黄金、原油、A 股与港股均为当日收盘数据；美元/人民币为在岸收盘口径。本期撰写于周五 08:52，A 股尚未开盘、美股隔夜收盘数据已出。本期只列数字与事实，不作买卖建议与涨跌预测。</div>
+    <div class="stats">
+      <div class="stat"><b><span class="y">3</span></b><span>收录条目</span></div>
+      <div class="stat"><b>6</b><span>内容板块</span></div>
+      <div class="stat"><b>2′</b><span>预计阅读</span></div>
+    </div>
+  </div>
+</header>
+<nav class="nav"><div class="nav-inner"><a href="#metals" style="--sc:#d97706"><span class="dot"></span>贵金属</a><a href="#us" style="--sc:#2563eb"><span class="dot"></span>美股</a><a href="#cn" style="--sc:#e11d48"><span class="dot"></span>A股港股</a><a href="#bonds" style="--sc:#059669"><span class="dot"></span>债汇</a><a href="#macro" style="--sc:#7c3aed"><span class="dot"></span>宏观数据</a><a href="#news" style="--sc:#0284c7"><span class="dot"></span>财经要闻</a></div></nav>
+<main class="wrap"><section class="sec" id="metals" style="--sc:#d97706"><div class="sec-head"><span class="num">01</span><div class="tt"><h2>贵金属与大宗</h2><span class="desc">黄金 · 白银 · 原油</span></div><span class="rule"></span><span class="cnt">0 条</span></div><div class="card"><p>以下为 12 月 10 日（星期四）收盘数据。 - <b>现货黄金：3,682.96 美元/盎司，-3.92%</b>（较上日收盘 3,833.28 美元跌约 150 美元；盘中区间约 3,681.65—3,843.08 美元；美国 11 月 CPI 公布后一度冲高至 3,843 美元，随后全天单边回落）。来源：MeltValue、Corgano。 - <b>COMEX 期金：3,705.40 美元/盎司，-2.54%</b>（2027 年 2 月合约，跌 96.40 美元；12 月到期合约结算价 3,722.20 美元，-1.43%）。来源：Bullquill、TradingView（Seeking Alpha）。 - <b>现货白银：43.13 美元/盎司，-8.18%</b>（跌幅大于黄金；盘中低点 43.15 美元）；<b>COMEX 期银：43.22 美元/盎司，-5.83%</b>（2027 年 3 月合约）；金银比约 85.4。来源：PRO Flash、Bullquill。 - <b>WTI 原油：81.91 美元/桶，-0.12%</b>（-0.10 美元）；<b>布伦特原油：90.18 美元/桶，+0.54%</b>（+0.48 美元），重回 90 美元上方。霍尔木兹海峡附近商船遇袭的地缘风险支撑布伦特走强；EIA 数据显示截至 12 月 4 日当周美国原油库存增加 240 万桶至 4.246 亿桶，汽油库存增加 440 万桶，馏分油库存增加 590 万桶。来源：路透社、PFL Petroleum。</p></div></section><section class="sec" id="us" style="--sc:#2563eb"><div class="sec-head"><span class="num">02</span><div class="tt"><h2>美股</h2><span class="desc">三大指数 · 美债收益率 · 科技巨头</span></div><span class="rule"></span><span class="cnt">0 条</span></div><div class="card"><p>以下为 12 月 10 日（星期四）收盘数据。 - <b>道琼斯：49,148.59 点，-3.13%</b>（-1,586.58 点），跌破 50,000 点，为 11 月 5 日以来最大单日跌幅。 - <b>标普 500：7,046.57 点，-2.91%</b>（-211.50 点），较 10 月 6 日历史高点回落约 9.9%。 - <b>纳斯达克：23,334.34 点，-3.03%</b>（-729.04 点）；纳斯达克 100 跌 3.25% 报 25,980.12 点，罗素 2000 跌 2.99% 报 2,653.03 点。 - <b>10 年期美债收益率：4.93%</b>（美国财政部平价收益率，较 12 月 9 日的 4.92% 上行 1bp；Cboe TNX 收盘 4.929%）；2 年期约 4.78%，30 年期约 5.30%（当日 30 年期国债拍卖中标收益率 5.300%，认购倍数 2.57）。<b>VIX 26.28，+26.77%</b>。来源：美国财政部、Morningstar、Helios。 - <b>异动</b>：<b>英伟达跌 5.46% 收 125.57 美元</b>（迟交的 10-Q 披露内控存在重大缺陷、多部门调查与出口管制罚款风险；Rosenblatt 将目标价从 300 美元下调至 250 美元；较 10 月初高点跌近 50%）。比特币约 47,382 美元，-5.93%。纳斯达克金龙中国指数走势未单独核实，本期略。来源：Motley Fool、Barron&#x27;s（经 Barchart）、Corgano。</p></div></section><section class="sec" id="cn" style="--sc:#e11d48"><div class="sec-head"><span class="num">03</span><div class="tt"><h2>A股与港股</h2><span class="desc">主要指数 · 成交额 · 板块异动</span></div><span class="rule"></span><span class="cnt">0 条</span></div><div class="card"><p>以下为 12 月 10 日（星期四）收盘数据。 - <b>上证指数：3,652.71 点，+0.49%</b>（+17.64 点）；<b>深证成指：10,795.10 点，+1.20%</b>；<b>创业板指：2,339.31 点，+1.52%</b>；科创 50 涨 0.44% 报 1,387.14 点，北证 50 涨 0.98% 报 823.76 点。 - <b>沪深京三市成交额 1.68 万亿元</b>，较上一交易日放量约 2,474 亿元；4,719 只个股上涨、799 只下跌。沪深两市成交额 1.67 万亿元。 - <b>恒生指数：22,424.43 点，-0.08%</b>（-18.86 点）；<b>恒生科技：3,549.10 点，+0.74%</b>；国企指数 7,541.41 点，+0.30%。 - <b>板块</b>：食品饮料、农林牧渔、医疗器械、旅游酒店领涨；石油天然气、航天装备、航运港口领跌。科创 50 早盘一度涨超 6%，午后涨幅收窄至 0.44%。来源：新华社（经 TradingView）、财联社、凤凰网财经。</p></div></section><section class="sec" id="bonds" style="--sc:#059669"><div class="sec-head"><span class="num">04</span><div class="tt"><h2>债券与汇率</h2><span class="desc">国债收益率 · 美元指数 · 人民币</span></div><span class="rule"></span><span class="cnt">1 条</span></div><article class="card lead">
+<div class="card-top"><span class="idx">01</span><span class="lead-k">头条</span></div>
+<h3>中债 10 年期国债收益率：1.524%<span class="tag">12 月 10 日，中央国债登记结算数据，较 12 月 9 日的 1.537% 下行 1.3bp，续创历史新低</span></h3>
+<p>；10 年期国债活跃券 260016 尾盘约 1.522%—1.525%，盘中最低 1.5180%；<b>30 年期国债约 1.943%</b>，下行 1.45bp。来源：CEIC、新华财经《债市日报》、路透社（经 TradingView）。</p>
+<p>▪ <b>美元指数：105.67，+0.97%</b>，创 21 个月新高（盘中高点约 105.71）；欧元/美元约 1.0765—1.0792，美元/日元约 161.61—161.69。来源：Cointime、Investrade、路透社。</p>
+<p>▪ <b>美元/人民币（在岸收盘）：6.6720，较上一交易日上涨 38 点</b>（人民币走强）；<b>中间价 6.7053，较上日上调 28 点</b>；离岸人民币纽约尾盘报 6.6831，较周三纽约尾盘跌 87 点。Finnhub 现价 6.6785（12 月 11 日 00:38 UTC）。来源：Gate（转官方定盘价）、香港经济日报、中国人民银行、Finnhub。</p>
+</article></section><section class="sec" id="macro" style="--sc:#7c3aed"><div class="sec-head"><span class="num">05</span><div class="tt"><h2>宏观数据与政策</h2><span class="desc">数据实际 vs 预期 · 发布日历</span></div><span class="rule"></span><span class="cnt">2 条</span></div><article class="card lead">
+<div class="card-top"><span class="idx">01</span><span class="lead-k">头条</span></div>
+<h3>已发布（12 月 10 日）：</h3>
+<p>▪ <b>美国 11 月 CPI 同比 +3.7%，符合预期</b>（与 9 月持平；10 月无同比数据），环比 -0.1%（6 月以来首次环比负增长，前值 +0.4%）；<b>核心 CPI 环比 +0.2%、同比 +2.9%</b>（同比高于 9 月的 2.6%，为 5 月以来最高；环比前值 +0.3%）；汽油价格环比 -8.6%。四项数据均符合市场预期。来源：美国劳工部统计局、FXStreet、Zacks。</p>
+<p>▪ <b>美国截至 12 月 5 日当周初请失业金人数 19.3 万</b>，略高于预期的 19.0 万。来源：新华财经早报、1trader。</p>
+<p>▪ <b>巴西央行维持基准利率 13.75% 不变</b>（今年最后一次议息会议，一致决定；连续第二次维持不变）；<b>土耳其央行维持一周回购利率 36% 不变</b>（今年最后一次货币政策会议）。来源：新华财经早报。</p>
+<p>▪ 注：中国 11 月 CPI（同比 +0.6%）、PPI（同比 +5.3%）已见昨日（12 月 10 日）日报，本期不重复。</p>
+</article><article class="card">
+<div class="card-top"><span class="idx">02</span></div>
+<h3>今日待发布（12 月 11 日，北京时间）：</h3>
+<p>▪ 15:00 英国 10 月 GDP（月率）；17:00 IEA 月度石油市场报告；<b>23:00 美国 12 月密歇根大学消费者信心指数初值</b>（10:00 ET；上次初值 55.7，于 12 月 4 日发布）；美国贝克休斯石油钻井数（次日凌晨）。美国 11 月 PPI 推迟至 12 月 15 日发布。来源：Market Lab Analytics、Dipsonar、CRTLAB。</p>
+</article></section><section class="sec" id="news" style="--sc:#0284c7"><div class="sec-head"><span class="num">06</span><div class="tt"><h2>财经要闻</h2><span class="desc">财报 · 并购 · 监管政策</span></div><span class="rule"></span><span class="cnt">0 条</span></div><div class="card"><p>1. <b>美股三大指数均跌约 3%，道指暴跌 1,587 点</b>：11 月 CPI 符合预期、核心 CPI 同比升至 2.9%，市场计价美联储 2027 年 1 月可能再加息，加之 AI 支出融资担忧发酵，道指跌 3.13%、标普 500 跌 2.91%、纳指跌 3.03%，为近三周最差单日表现；VIX 飙升约 27%。来源：<a href="https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-stocks-tumble-as-hot-inflation-data-and-ai-spending-doubts-weigh-on-markets/" target="_blank" rel="noopener">Motley Fool</a> 2. <b>英伟达跌 5.46%，迟交的 10-Q 披露内控重大缺陷与多部门调查</b>：公司 12 月 9 日在延期截止前不足一小时提交三季度 10-Q，确认无需重述以往财报，但披露内控存在重大缺陷，SEC、司法部、商务部及多个州正在调查，出口管制罚款风险未除；股价较 10 月初高点跌近 50%。来源：<a href="https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-nvidia-slides-on-possible-fines-and-export-control-risks-in-late-10-q/" target="_blank" rel="noopener">Motley Fool</a> 3. <b>中央经济工作会议 12 月 9 日至 10 日在北京举行</b>：会议强调把实施扩大内需战略和就业优先战略摆在突出位置，实施积极有为的宏观政策，主动适应引领新一轮科技革命和产业变革，持续防范化解重点领域风险，加力稳就业、稳企业、稳市场、稳预期；具体增长目标与财政安排待明年 3 月全国人大公布。来源：<a href="https://finance.sina.cn/2026-12-11/detail-inkctemx5077002.d.html" target="_blank" rel="noopener">新华社（经新浪财经）</a> 4. <b>金银暴跌、美元创 21 个月新高</b>：现货黄金跌 3.92% 至 3,682.96 美元，现货白银跌 8.18% 至 43.13 美元，美元指数涨 0.97% 至 105.67；美联储 12 月 9 日加息后点阵图预示 2027 年再加两次，叠加 CPI 核心同比回升，市场重新定价加息路径。来源：<a href="https://corgano.com/evening-market-recap-2026-12-10/" target="_blank" rel="noopener">Corgano</a> 5. <b>中国前 11 个月汽车出口首破 1,000 万辆</b>：中汽协数据显示 1—11 月汽车累计出口 1,030.3 万辆，同比增长 62.4%，其中 11 月出口 103.2 万辆，同比增长 41.8%；中国汽车年出口首次站上 1,000 万辆新台阶。来源：<a href="https://finance.sina.cn/2026-12-11/detail-inkctemx5077002.d.html" target="_blank" rel="noopener">新华社（经新浪财经）</a> *数据来源：美国财政部、美国劳工部统计局、国家统计局、中国人民银行、美联储、路透社、新华社、财联社、MeltValue、Corgano、CEIC、Finnhub 等公开渠道；金价为现货口径，COMEX 与原油为期货结算价。仅供参考，不构成投资建议。*</p></div></section>
+<footer>由 Muse 每日自动生成 · 只记录数字与事实，不构成任何投资建议<br>
+<a class="arch" href="archive.html">往期日报归档 →</a></footer>
+</main>
+<button class="top" aria-label="回到顶部">↑</button>
+<script>
+document.documentElement.classList.add('js');
+const cards=document.querySelectorAll('.card');
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    const c=e.target;c.classList.add('show');io.unobserve(c);
+    setTimeout(()=>{c.style.transitionDelay='0ms';},500);
+  }
+}),{threshold:.05});
+cards.forEach((c,i)=>{c.style.transitionDelay=Math.min((i%4)*40,120)+'ms';io.observe(c);});
+const bar=document.getElementById('progress'),top=document.querySelector('.top');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  top.classList.toggle('show',h.scrollTop>600);
+},{passive:true});
+top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const secs=[...document.querySelectorAll('.sec')];
+const links=[...document.querySelectorAll('.nav a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}
+}),{rootMargin:'-38% 0px -55% 0px'});
+secs.forEach(s=>so.observe(s));
+</script>
+</body>
+</html>
